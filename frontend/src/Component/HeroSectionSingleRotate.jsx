@@ -128,12 +128,11 @@ const HeroSectionSingleRotate = () => {
               overflow-hidden
               shadow-lg
               hover:shadow-2xl
-              border-2
-              border-blue-500
+              border-0
             "
           >
             <span
-              className="absolute inset-0 rounded-2xl"
+              className="absolute inset-0 rounded-2xl  border-2 border-blue-500"
               style={{
                 background:
                   "linear-gradient(90deg, #2563eb, #3e5a9c, #050608, #2a4694, #2563eb)",
