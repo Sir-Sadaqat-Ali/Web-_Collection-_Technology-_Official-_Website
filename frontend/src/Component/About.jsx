@@ -22,8 +22,8 @@ export default function About() {
       // : Tech Expert at Web Collection. Fullstack and block chain Developer With in 13 years of Experience in Development",
     },
     {
-      img: "/qaise-sqaure.png",
-      text: "Qaiser Abbas"
+      img: "/saqib-ali.png",
+      text: "Saqib Ali"
     },
     {
       img: "/iqrar-hussain.png",

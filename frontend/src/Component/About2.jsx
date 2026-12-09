@@ -103,7 +103,7 @@ export default function About2() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#020617]/60 via-transparent to-cyan-400/10" />
 
               <img
-                src="./sirblue.png"
+                src="./aboutsir.png"
                 alt="Sadaqat Aly - Founder and Chief Executive"
                 className="relative z-10 mx-auto block h-[340px] w-full rounded-[20px] object-cover object-top sm:h-[420px] md:h-[480px] lg:h-[520px]"
               />
