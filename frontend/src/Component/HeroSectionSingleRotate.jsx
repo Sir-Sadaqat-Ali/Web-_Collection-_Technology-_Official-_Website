@@ -128,7 +128,8 @@ const HeroSectionSingleRotate = () => {
               overflow-hidden
               shadow-lg
               hover:shadow-2xl
-              border-0
+              border-2
+              border-blue-500
             "
           >
             <span
