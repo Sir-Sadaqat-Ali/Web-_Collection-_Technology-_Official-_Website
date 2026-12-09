@@ -122,7 +122,6 @@ const HeroSectionSingleRotate = () => {
               relative
               px-10
               py-3
-              bg-black
               text-white
               font-semibold
               rounded
@@ -142,7 +141,7 @@ const HeroSectionSingleRotate = () => {
               }}
             ></span>
 
-            <span className="absolute inset-[2px] rounded-2xl bg-black/30"></span>
+            <span className="absolute inset-[2px] rounded-2xl bg-transparent"></span>
 
             <span className="relative z-10">View</span>
 
