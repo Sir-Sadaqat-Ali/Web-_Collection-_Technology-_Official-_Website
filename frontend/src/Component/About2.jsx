@@ -1,136 +1,74 @@
 
-// src/components/Hero.jsx
 import React from "react";
 import { motion } from "framer-motion";
 
 export default function About2() {
-  const sprinkles = Array.from({ length: 45 });
+  const particles = Array.from({ length: 35 });
+
+  const positions = [
+    ["5%", "12%"], ["12%", "30%"], ["18%", "75%"],
+    ["25%", "18%"], ["30%", "88%"], ["37%", "10%"],
+    ["43%", "68%"], ["48%", "25%"], ["55%", "82%"],
+    ["62%", "15%"], ["68%", "55%"], ["73%", "88%"],
+    ["79%", "22%"], ["85%", "68%"], ["92%", "12%"],
+    ["96%", "78%"], ["8%", "55%"], ["15%", "90%"],
+    ["22%", "45%"], ["34%", "52%"], ["40%", "92%"],
+    ["52%", "48%"], ["58%", "72%"], ["65%", "38%"],
+    ["71%", "8%"], ["77%", "48%"], ["83%", "35%"],
+    ["90%", "52%"], ["98%", "42%"], ["3%", "82%"],
+    ["10%", "68%"], ["28%", "35%"], ["45%", "15%"],
+    ["50%", "90%"], ["60%", "30%"],
+  ];
 
   return (
-    <section className="relative w-full min-h-screen  bg-[#020617] overflow-hidden">
+    <section className="relative isolate min-h-screen w-full overflow-hidden bg-[#020617] text-white">
 
-      {/* =====================================================
-          BACKGROUND GLOW
-      ====================================================== */}
+      {/* BACKGROUND GLOW */}
+      <div className="absolute -left-40 -top-40 -z-10 h-[450px] w-[450px] rounded-full bg-blue-700/20 blur-[140px]" />
+      <div className="absolute -bottom-40 -right-40 -z-10 h-[500px] w-[500px] rounded-full bg-cyan-500/15 blur-[150px]" />
+      <div className="absolute left-1/2 top-1/2 -z-10 h-[400px] w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/10 blur-[150px]" />
 
-      {/* Large Dark Blue Glow */}
-      <div className="absolute top-[-180px] left-[-150px] w-[500px] h-[500px] bg-blue-900/30 rounded-full blur-[140px]" />
-
-      {/* Cyan Glow */}
-      <div className="absolute bottom-[-180px] right-[-150px] w-[500px] h-[500px] bg-cyan-500/20 rounded-full blur-[140px]" />
-
-      {/* Center Blue Glow */}
-      <div className="absolute top-[35%] left-[45%] w-[350px] h-[350px] bg-blue-700/10 rounded-full blur-[120px]" />
-
-      {/* =====================================================
-          GLOWING SPRINKLES / PARTICLES
-      ====================================================== */}
-
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {sprinkles.map((_, index) => {
-          const positions = [
-            { left: "5%", top: "12%" },
-            { left: "12%", top: "30%" },
-            { left: "18%", top: "75%" },
-            { left: "25%", top: "18%" },
-            { left: "30%", top: "88%" },
-            { left: "37%", top: "10%" },
-            { left: "43%", top: "68%" },
-            { left: "48%", top: "25%" },
-            { left: "55%", top: "82%" },
-            { left: "62%", top: "15%" },
-            { left: "68%", top: "55%" },
-            { left: "73%", top: "88%" },
-            { left: "79%", top: "22%" },
-            { left: "85%", top: "68%" },
-            { left: "92%", top: "12%" },
-            { left: "96%", top: "78%" },
-            { left: "8%", top: "55%" },
-            { left: "15%", top: "90%" },
-            { left: "22%", top: "45%" },
-            { left: "34%", top: "52%" },
-            { left: "40%", top: "92%" },
-            { left: "52%", top: "48%" },
-            { left: "58%", top: "72%" },
-            { left: "65%", top: "38%" },
-            { left: "71%", top: "8%" },
-            { left: "77%", top: "48%" },
-            { left: "83%", top: "35%" },
-            { left: "90%", top: "52%" },
-            { left: "98%", top: "42%" },
-            { left: "3%", top: "82%" },
-            { left: "10%", top: "68%" },
-            { left: "28%", top: "35%" },
-            { left: "45%", top: "15%" },
-            { left: "50%", top: "90%" },
-            { left: "60%", top: "30%" },
-            { left: "70%", top: "75%" },
-            { left: "80%", top: "12%" },
-            { left: "88%", top: "82%" },
-            { left: "94%", top: "60%" },
-            { left: "17%", top: "12%" },
-            { left: "32%", top: "72%" },
-            { left: "57%", top: "12%" },
-            { left: "76%", top: "65%" },
-            { left: "87%", top: "28%" },
-            { left: "97%", top: "92%" },
-          ];
-
-          const position = positions[index];
-
-          return (
-            <motion.span
-              key={index}
-              className={`absolute rounded-full ${
-                index % 3 === 0
-                  ? "bg-cyan-300"
-                  : index % 3 === 1
-                  ? "bg-cyan-500"
-                  : "bg-blue-500"
-              }`}
-              style={{
-                left: position.left,
-                top: position.top,
-                width: index % 4 === 0 ? "4px" : "2px",
-                height: index % 4 === 0 ? "4px" : "2px",
-                boxShadow:
-                  index % 3 === 0
-                    ? "0 0 12px rgba(103,232,249,0.9)"
-                    : "0 0 10px rgba(59,130,246,0.8)",
-              }}
-              animate={{
-                opacity: [0.2, 1, 0.35, 0.8, 0.2],
-                scale: [0.8, 1.5, 1, 1.3, 0.8],
-              }}
-              transition={{
-                duration: 2.5 + (index % 5) * 0.7,
-                repeat: Infinity,
-                delay: (index % 7) * 0.4,
-                ease: "easeInOut",
-              }}
-            />
-          );
-        })}
+      {/* PARTICLES */}
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        {particles.map((_, index) => (
+          <motion.span
+            key={index}
+            className={`absolute rounded-full ${
+              index % 2 === 0 ? "bg-cyan-300" : "bg-blue-400"
+            }`}
+            style={{
+              left: positions[index][0],
+              top: positions[index][1],
+              width: index % 4 === 0 ? "4px" : "2px",
+              height: index % 4 === 0 ? "4px" : "2px",
+              boxShadow: "0 0 12px rgba(34,211,238,0.8)",
+            }}
+            animate={{
+              opacity: [0.2, 1, 0.3, 0.8, 0.2],
+              scale: [0.8, 1.5, 1, 1.3, 0.8],
+            }}
+            transition={{
+              duration: 3 + (index % 5),
+              repeat: Infinity,
+              delay: (index % 7) * 0.3,
+              ease: "easeInOut",
+            }}
+          />
+        ))}
       </div>
 
-      {/* =====================================================
-          MAIN CONTENT
-      ====================================================== */}
+      {/* MAIN CONTENT */}
+      <div className="relative mx-auto flex min-h-screen max-w-7xl flex-col justify-center px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
 
-      <div className="relative z-10">
-
-        {/* =====================================================
-            TITLE
-        ====================================================== */}
-
+        {/* ORIGINAL HEADING - SAME SIZE AND COLORS */}
         <motion.div
-          className="text-center px-4 mb-12"
+          className="mb-12 text-center px-2"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.7 }}
         >
           <motion.p
-            className="text-cyan-300 text-sm sm:text-base md:text-lg mb-3 tracking-wide"
+            className="mb-3 text-sm tracking-wide text-cyan-300 sm:text-base md:text-lg"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
@@ -148,158 +86,154 @@ export default function About2() {
           </motion.h1>
         </motion.div>
 
-        {/* =====================================================
-            3 COLUMNS
-        ====================================================== */}
+        {/* HERO GRID */}
+        <div className="grid items-center gap-10 md:grid-cols-2 md:gap-12 lg:gap-20">
 
-        <div className="relative max-w-7xl mx-auto flex flex-nowrap items-start gap-6 px-4">
-
-          {/* =================================================
-              COLUMN 1 — CONTACT
-          ================================================== */}
-
+          {/* FOUNDER IMAGE */}
           <motion.div
-            className="flex-1 flex flex-col items-start gap-2 min-w-[100px]"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            className="relative mx-auto w-full max-w-[340px] md:max-w-none"
+            initial={{ opacity: 0, x: -40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.9 }}
           >
-            <motion.div
-              className="flex items-center gap-1 text-sm sm:text-base mt-40"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-            >
-              <span className="font-bold text-cyan-400">E</span>
+            <div className="absolute -inset-5 rounded-[40px] bg-gradient-to-br from-cyan-400/20 via-blue-600/10 to-transparent blur-2xl" />
 
-              <a
-                href="mailto:Alycod3r@gmail.com"
-                className="underline text-cyan-300 hover:text-cyan-100 transition-colors duration-300"
-              >
-                Alycod3r@gmail.com
-              </a>
-            </motion.div>
+            <div className="relative overflow-hidden rounded-[28px] border border-cyan-300/20 bg-gradient-to-br from-blue-900/40 to-slate-950/80 p-3 shadow-[0_0_60px_rgba(34,211,238,0.12)]">
 
-            <motion.a
-              href="tel:+923470470741"
-              className="underline text-cyan-300 text-sm sm:text-base hover:text-cyan-100 transition-colors duration-300"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
-            >
-              T +92 347 047 0741
-            </motion.a>
-          </motion.div>
-
-          {/* =================================================
-              COLUMN 2 — IMAGE
-          ================================================== */}
-
-          <motion.div
-            className="flex-1 flex justify-center min-w-[120px]"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-          >
-            <div className="relative">
-
-              {/* Image Glow */}
-              <div className="absolute inset-0 bg-cyan-500/20 blur-3xl rounded-full scale-110" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#020617]/60 via-transparent to-cyan-400/10" />
 
               <img
-                src="./sir 1.png"
-                alt="Hero Image"
-                className="relative z-10 w-full max-w-[150px] sm:max-w-[200px] md:max-w-sm object-cover rounded-xl drop-shadow-[0_0_30px_rgba(34,211,238,0.25)]"
+                src="./sirblue.png"
+                alt="Sadaqat Aly - Founder and Chief Executive"
+                className="relative z-10 mx-auto block h-[340px] w-full rounded-[20px] object-cover object-top sm:h-[420px] md:h-[480px] lg:h-[520px]"
               />
+
+              {/* IMAGE NAME CARD */}
+              <div className="absolute bottom-3 left-3 right-3 z-20 rounded-2xl border border-white/10 bg-[#020617]/80 p-4 text-center backdrop-blur-xl">
+                <p className="text-lg font-bold tracking-wide text-white sm:text-xl">
+                  Sadaqat Aly
+                </p>
+                <p className="mt-1 text-xs tracking-widest text-cyan-300">
+                  FOUNDER & CHIEF EXECUTIVE
+                </p>
+              </div>
             </div>
+
+            {/* DECORATIVE CORNERS */}
+            <div className="absolute -left-3 -top-3 h-14 w-14 rounded-tl-2xl border-l-2 border-t-2 border-cyan-400/70" />
+            <div className="absolute -bottom-3 -right-3 h-14 w-14 rounded-br-2xl border-b-2 border-r-2 border-blue-400/70" />
           </motion.div>
 
-          {/* =================================================
-              COLUMN 3 — SCROLL + DESCRIPTION + SOCIAL
-          ================================================== */}
-
+          {/* FOUNDER INTRODUCTION */}
           <motion.div
-            className="flex-1 flex flex-col items-start gap-2 min-w-[120px] text-white space-y-3"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.7 }}
+            className="flex flex-col items-center text-center md:items-start md:text-left"
+            initial={{ opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.9, delay: 0.2 }}
           >
+            <span className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-cyan-400">
+              Web Collection Technology
+            </span>
 
-            {/* Scroll Indicator */}
-            <motion.div
-              className="flex flex-col items-center mb-2 text-cyan-400"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.8 }}
-            >
-              <motion.div
-                className="h-16 w-[2px] bg-gradient-to-b from-blue-600 via-cyan-400 to-blue-500 shadow-[0_0_12px_rgba(34,211,238,0.8)]"
-                animate={{
-                  opacity: [0.4, 1, 0.4],
-                  scaleY: [0.9, 1.1, 0.9],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              />
+            <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl xl:text-6xl">
+              Building a{" "}
+              <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-cyan-200 bg-clip-text text-transparent">
+                Smarter
+              </span>{" "}
+              Digital Future.
+            </h2>
 
-              <p className="rotate-[-90deg] text-xs sm:text-sm mb-3 mt-8 tracking-[0.2em] text-cyan-400">
-                SCROLL
-              </p>
-            </motion.div>
+            <div className="my-6 h-1 w-20 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600" />
 
-            {/* Description */}
-            <motion.p
-              className="text-xs sm:text-sm md:text-base text-cyan-100/90 leading-relaxed"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.9 }}
-            >
+            <p className="text-sm leading-8 text-slate-300 sm:text-base lg:text-lg">
               I grow businesses by finding new opportunities, building strong
               partnerships, and creating smart strategies that drive results.
-            </motion.p>
+              My vision is to bring technology, creativity, and innovation
+              together to build meaningful digital solutions.
+            </p>
 
-            {/* Social Links */}
-            <motion.div
-              className="flex gap-2 sm:gap-3 mt-1"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 1.0 }}
-            >
+            {/* SPECIALIZATION TAGS */}
+            <div className="mt-7 flex flex-wrap justify-center gap-2 md:justify-start">
+              {["Technology", "Innovation", "GIS", "Digital Solutions"].map(
+                (item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-cyan-400/20 bg-cyan-400/5 px-4 py-2 text-xs font-medium text-cyan-200 transition-all duration-300 hover:border-cyan-300/60 hover:bg-cyan-400/10"
+                  >
+                    {item}
+                  </span>
+                )
+              )}
+            </div>
+
+            {/* SOCIAL LINKS */}
+            <div className="mt-9 flex flex-wrap justify-center gap-3 md:justify-start">
               <a
                 href="https://x.com/Alycod3r"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-cyan-400 hover:text-cyan-100 text-xs sm:text-sm transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.9)]"
+                className="rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-5 py-3 text-sm font-semibold text-cyan-300 transition-all duration-300 hover:-translate-y-1 hover:bg-cyan-400 hover:text-slate-950"
               >
-                X
+                X Profile ↗
               </a>
 
               <a
                 href="https://www.linkedin.com/in/sadaqat-aly-24aa9918a/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-cyan-400 hover:text-cyan-100 text-xs sm:text-sm transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.9)]"
+                className="rounded-xl border border-blue-400/30 bg-blue-500/10 px-5 py-3 text-sm font-semibold text-blue-300 transition-all duration-300 hover:-translate-y-1 hover:bg-blue-500 hover:text-white"
               >
-                LinkedIn
+                LinkedIn ↗
               </a>
 
               <a
                 href="https://www.arcgis.com/home/search.html?restrict=false&sortField=relevance&sortOrder=desc&searchTerm=owner%3A%22Alycod3r%22#content"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-cyan-400 hover:text-cyan-100 text-xs sm:text-sm transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(34,211,238,0.9)]"
+                className="rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-5 py-3 text-sm font-semibold text-cyan-300 transition-all duration-300 hover:-translate-y-1 hover:bg-cyan-400 hover:text-slate-950"
               >
-                GIS Blogs
+                GIS Blogs ↗
               </a>
-            </motion.div>
-          </motion.div>
+            </div>
 
+            {/* SIGNATURE */}
+            <div className="mt-10 border-l-2 border-cyan-400/60 pl-4 text-left">
+              <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
+                Leadership with a vision
+              </p>
+              <p className="mt-2 text-sm font-medium text-slate-200">
+                Connecting Ideas With Technology.
+              </p>
+            </div>
+          </motion.div>
         </div>
+
+        {/* SCROLL INDICATOR - RIGHT SIDE */}
+        <motion.div
+          className="absolute right-3 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-3 text-cyan-400 sm:flex md:right-5"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.2, duration: 0.8 }}
+        >
+          <motion.div
+            className="h-16 w-[2px] origin-top rounded-full bg-gradient-to-b from-blue-600 via-cyan-300 to-blue-500 shadow-[0_0_12px_rgba(34,211,238,0.8)]"
+            animate={{
+              scaleY: [0.8, 1.1, 0.8],
+              opacity: [0.4, 1, 0.4],
+            }}
+            transition={{
+              duration: 2,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          />
+
+          <span className="rotate-180 text-[10px] font-semibold tracking-[0.3em] [writing-mode:vertical-rl]">
+            SCROLL
+          </span>
+        </motion.div>
+
       </div>
     </section>
   );
 }
-

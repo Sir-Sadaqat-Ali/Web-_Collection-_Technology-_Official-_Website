@@ -13,35 +13,41 @@ export default function About() {
   const bottomBoxes = [
     {
       img: "/MAP4.jpg",
-      text: "Anas Ali Marketing Manager at Web Collection Marketing Expert With in 12 years of Experience",
+      text: "Anas Ali",
+      //  Marketing Manager at Web Collection Marketing Expert With in 12 years of Experience",
     },
     {
       img: "/MAP5.jpg",
-      text: "Rashid Iqbal: Tech Expert at Web Collection. Fullstack and block chain Developer With in 13 years of Experience in Development",
+      text: "Rashid Iqbal",
+      // : Tech Expert at Web Collection. Fullstack and block chain Developer With in 13 years of Experience in Development",
     },
     {
-      img: "/MAP8.jpg",
-      text: "Nadir Ali"
+      img: "/qaise-sqaure.png",
+      text: "Qaiser Abbas"
     },
     {
-      img: "/MAP7.jpg",
-      text: "Zain Abbas",
+      img: "/iqrar-hussain.png",
+      text: "Iqrar Hussain",
     },
     {
       img: "/MAP6.jpg",
-      text: "Zain Abbas: Designe With 4 years of Experience in Front End Designer",
+      text: "Zain Abbas",
+      // : "Zain Abbas: Designe With 4 years of Experience in Front End Designer",
     },
     {
       img: "/aps.jpg",
-      text: "Nadir Ali : GIS Expert at Web Collection With 3 years of Experience in GIS and Remote Sensing",
+      text: "Nadir Ali",
+      //  : GIS Expert at Web Collection With 3 years of Experience in GIS and Remote Sensing",
     },
     {
       img: "/MAP10.jpg",
-      text: "Qaiser Abbas: GIS team Lead and GIS manager at Web Collection 5 year of Experience in GIS and Remote sensing",
+      text: "Qaiser Abbas",
+      // : GIS team Lead and GIS manager at Web Collection 5 year of Experience in GIS and Remote sensing",
     },
     {
       img: "/MAP11.jpg",
-      text: "Akiram Abbas Officer Manager at Web Collection. Designer",
+      text: "Akiram Abbas",
+      //  Officer Manager at Web Collection. Designer",
     },
   ];
 
